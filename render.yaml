@@ -13,7 +13,7 @@ services:
       - key: TASKS_JWT_SECRET
         generateValue: true
       - key: TASKS_CORS_ORIGINS
-        value: https://taskflow-frontend.onrender.com
+        value: https://taskflow-frontend-mn9g.onrender.com
 
   - type: web
     name: taskflow-frontend
@@ -22,7 +22,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        value: https://taskflow-api.onrender.com
+        value: https://taskflow-api-ecqe.onrender.com
     routes:
       - type: rewrite
         source: /*
