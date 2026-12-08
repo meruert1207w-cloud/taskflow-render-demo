@@ -35,6 +35,16 @@ Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Du
 
 For a separate frontend/API deployment, set `VITE_API_URL` to the API origin before building the frontend and set `TASKS_CORS_ORIGINS` on the API to a comma-separated list of trusted frontend origins.
 
+## Deploy on Render
+
+The root `render.yaml` defines both services: a React **Static Site** and a FastAPI **Web Service**. The API cannot run as a static site because it needs a Python server. The Blueprint configures the API URL, CORS, health check, generated JWT secret, and SQLite path.
+
+1. Push this project to a GitHub repository accessible to your Render account.
+2. In Render, choose **New → Blueprint**, connect that repository, and apply the `render.yaml` configuration.
+3. When both deploys finish, open the `taskflow-frontend` URL shown in Render. The API is available at the `taskflow-api` URL; append `/docs` for Swagger.
+
+The API is configured with a persistent 1 GB disk so SQLite data survives deploys and restarts. Render only supports persistent disks on paid services, so the API plan in the Blueprint is paid; check Render's current pricing before applying it. The static frontend can use Render's free static hosting. If you change either service's Render name, update the corresponding `VITE_API_URL` and `TASKS_CORS_ORIGINS` values as well.
+
 ## Configuration
 
 | Environment variable | Default | Description |
