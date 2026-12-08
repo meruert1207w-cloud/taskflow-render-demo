@@ -1,44 +1,14 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Мой сайт</title>
-    <style>
-      body {
-        display: grid;
-        min-height: 100vh;
-        place-items: center;
-        margin: 0;
-        font-family: system-ui, sans-serif;
-        color: #1f2937;
-        background: #f3f4f6;
-      }
-
-      main {
-        max-width: 32rem;
-        padding: 2rem;
-        text-align: center;
-        background: white;
-        border-radius: 1rem;
-        box-shadow: 0 1rem 2rem rgb(0 0 0 / 10%);
-      }
-
-      button {
-        padding: 0.75rem 1.25rem;
-        color: white;
-        background: #2563eb;
-        border: 0;
-        border-radius: 0.5rem;
-        cursor: pointer;
-      }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6fa" />
+    <meta name="description" content="TaskFlow — удобное управление задачами" />
+    <title>TaskFlow — задачи под контролем</title>
   </head>
   <body>
-    <main>
-      <h1>Привет!</h1>
-      <p>Добро пожаловать на мой сайт!</p>
-      <button type="button" onclick="alert('Спасибо за визит!')">Нажми меня</button>
-    </main>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
