@@ -3,19 +3,13 @@ services:
     name: taskflow-api
     runtime: python
     rootDir: backend
-    plan: 0.5c-512mb
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
-    disk:
-      name: taskflow-sqlite
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: TASKS_DATABASE_PATH
-        value: /var/data/tasks.db
       - key: TASKS_JWT_SECRET
         generateValue: true
       - key: TASKS_CORS_ORIGINS
