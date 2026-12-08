@@ -45,6 +45,8 @@ The root `render.yaml` defines both services: a React **Static Site** and a Fast
 
 The API is configured with a persistent 1 GB disk so SQLite data survives deploys and restarts. Render only supports persistent disks on paid services, so the API plan in the Blueprint is paid; check Render's current pricing before applying it. The static frontend can use Render's free static hosting. If you change either service's Render name, update the corresponding `VITE_API_URL` and `TASKS_CORS_ORIGINS` values as well.
 
+The hosted service starts with a new, empty database on its persistent disk. Register an account on the deployed site to begin using it; the demo database included in the teacher ZIP is for local runs and is not copied to Render's disk.
+
 ## Configuration
 
 | Environment variable | Default | Description |
